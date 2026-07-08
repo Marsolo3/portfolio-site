@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter);
+  
+  --color-brand-blue: #2563eb;
+  --color-brand-light: #f8fafc;
+  --color-brand-dark: #0f172a;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --accent: #2563eb;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Removed content-visibility: auto as it caused scrolling issues */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Avoid layout shifts during font loading */
+  font-display: swap;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Custom Scrollbar - Optimized */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .glass-dark {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/10;
+  }
+
+  .mesh-gradient {
+    background-color: #0f172a;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(220, 100%, 15%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(210, 100%, 20%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(200, 100%, 10%, 1) 0, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(215, 100%, 15%, 1) 0, transparent 50%);
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateZ(0);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
